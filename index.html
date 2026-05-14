@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animasi Arsitektur Random Forest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Arsitektur <span class="gradient-text">Random Forest</span></h1>
+            <p>Sebuah algoritma Machine Learning yang membuat "hutan" dari banyak Decision Tree. <br> Setiap pohon dilatih dengan sampel data acak (Bootstrapping) dan hasil akhirnya ditentukan melalui voting (Aggregation).</p>
+        </header>
+
+        <article class="explanation glass-box">
+            <section class="info-section">
+                <h2>Apa itu Random Forest?</h2>
+                <p><strong>Random Forest</strong> adalah algoritma klasifikasi dan regresi dalam <em>Machine Learning</em> yang menggunakan metode <strong>Ensemble Learning</strong>. Algoritma ini menggabungkan hasil prediksi dari banyak pohon keputusan (<em>Decision Trees</em>) untuk menghasilkan prediksi akhir yang lebih akurat, lebih stabil, dan tahan terhadap masalah <em>Overfitting</em> yang sering terjadi jika hanya menggunakan satu Decision Tree tunggal.</p>
+            </section>
+            
+            <section class="info-section">
+                <h2>Bagaimana Arsitekturnya Bekerja?</h2>
+                <ul>
+                    <li><strong>1. Dataset Asli:</strong> Data awal yang lengkap disiapkan untuk proses pelatihan.</li>
+                    <li><strong>2. Bootstrapping (Pembuatan Subset):</strong> Algoritma mengambil banyak sampel secara acak dari dataset asli (dengan pengembalian) untuk membuat beberapa subset data yang berbeda. Proses ini membuat setiap pohon memiliki perspektif data yang sedikit berbeda.</li>
+                    <li><strong>3. Decision Trees:</strong> Sebuah pohon keputusan dibangun untuk setiap subset data. Selain menggunakan data acak, setiap pohon juga hanya menggunakan sejumlah fitur (kolom) acak saat membagi cabang, menambah keberagaman pohon-pohon tersebut.</li>
+                    <li><strong>4. Prediksi Individu:</strong> Setiap pohon akan memproses data baru dan memberikan hasil prediksinya masing-masing secara independen.</li>
+                    <li><strong>5. Aggregation (Majority Voting):</strong> Hasil akhir ditentukan dari penggabungan hasil prediksi semua pohon. Untuk kasus Klasifikasi, hasil akhirnya adalah kelas yang mendapat suara terbanyak (<em>Majority Voting</em>). Untuk kasus Regresi, hasil akhirnya adalah rata-rata dari semua prediksi.</li>
+                </ul>
+                <p class="highlight-note">Kombinasi langkah <em>Bootstrapping</em> dan <em>Aggregation</em> dalam algoritma ini sering disebut dengan singkatan <strong>Bagging</strong>.</p>
+            </section>
+        </article>
+
+        <div class="controls-wrapper">
+            <div class="controls">
+                <button id="start-btn" class="btn primary">
+                    <span class="btn-text">Mulai Proses</span>
+                    <div class="btn-glow"></div>
+                </button>
+                <button id="reset-btn" class="btn secondary" disabled>Reset</button>
+            </div>
+
+            <div class="status-panel">
+                <div class="status-indicator"></div>
+                <span id="status-text">Menunggu instruksi...</span>
+            </div>
+        </div>
+
+        <main class="architecture" id="architecture-container">
+            
+            <!-- Step 1: Original Dataset -->
+            <div class="stage stage-1">
+                <h3 class="stage-title">1. Dataset Asli</h3>
+                <div class="glass-box main-dataset" id="dataset-box">
+                    <div class="data-grid" id="original-dataset">
+                        <!-- Data points will be generated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Path Area 1 -->
+            <div class="path-area path-area-1">
+                <svg id="svg-paths-1" width="100%" height="100%">
+                    <!-- SVG lines injected by JS -->
+                </svg>
+            </div>
+
+            <!-- Step 2: Bootstrapped Datasets -->
+            <div class="stage stage-2">
+                <h3 class="stage-title">2. Bootstrapping (Sampel Acak)</h3>
+                <div class="nodes-container" id="subsets-container">
+                    <div class="glass-box subset" id="subset-1">
+                        <h4>Subset 1</h4>
+                        <div class="data-grid mini"></div>
+                    </div>
+                    <div class="glass-box subset" id="subset-2">
+                        <h4>Subset 2</h4>
+                        <div class="data-grid mini"></div>
+                    </div>
+                    <div class="glass-box subset" id="subset-3">
+                        <h4>Subset n</h4>
+                        <div class="data-grid mini"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Path Area 2 (Internal Arrows) -->
+            <div class="path-area path-area-2">
+                <div class="arrow-down"></div>
+                <div class="arrow-down"></div>
+                <div class="arrow-down"></div>
+            </div>
+
+            <!-- Step 3: Decision Trees -->
+            <div class="stage stage-3">
+                <h3 class="stage-title">3. Decision Trees</h3>
+                <div class="nodes-container" id="trees-container">
+                    <div class="glass-box tree" id="tree-1">
+                        <div class="tree-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="22" x2="12" y2="13"></line><path d="M12 13V8l4-4"></path><path d="M12 13V8l-4-4"></path><path d="M12 8V3"></path><path d="M16 4l4 4"></path><path d="M8 4L4 8"></path></svg>
+                        </div>
+                        <h4>Tree 1</h4>
+                    </div>
+                    <div class="glass-box tree" id="tree-2">
+                        <div class="tree-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="22" x2="12" y2="13"></line><path d="M12 13V8l4-4"></path><path d="M12 13V8l-4-4"></path><path d="M12 8V3"></path><path d="M16 4l4 4"></path><path d="M8 4L4 8"></path></svg>
+                        </div>
+                        <h4>Tree 2</h4>
+                    </div>
+                    <div class="glass-box tree" id="tree-3">
+                        <div class="tree-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="22" x2="12" y2="13"></line><path d="M12 13V8l4-4"></path><path d="M12 13V8l-4-4"></path><path d="M12 8V3"></path><path d="M16 4l4 4"></path><path d="M8 4L4 8"></path></svg>
+                        </div>
+                        <h4>Tree n</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Path Area 3 -->
+            <div class="path-area path-area-3">
+                <div class="arrow-down"></div>
+                <div class="arrow-down"></div>
+                <div class="arrow-down"></div>
+            </div>
+
+            <!-- Step 4: Individual Predictions -->
+            <div class="stage stage-4">
+                <h3 class="stage-title">4. Prediksi Individu</h3>
+                <div class="nodes-container" id="predictions-container">
+                    <div class="glass-box prediction" id="pred-1">
+                        <span class="pred-val">🍎</span>
+                    </div>
+                    <div class="glass-box prediction" id="pred-2">
+                        <span class="pred-val">🍎</span>
+                    </div>
+                    <div class="glass-box prediction" id="pred-3">
+                        <span class="pred-val">🍊</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Path Area 4 -->
+            <div class="path-area path-area-4">
+                <svg id="svg-paths-4" width="100%" height="100%">
+                    <!-- SVG lines injected by JS -->
+                </svg>
+            </div>
+
+            <!-- Step 5: Majority Voting -->
+            <div class="stage stage-5">
+                <h3 class="stage-title">5. Majority Voting</h3>
+                <div class="glass-box final-result" id="final-result-box">
+                    <h4>Hasil Akhir</h4>
+                    <div class="winner" id="final-winner">?</div>
+                    <div class="vote-counts">
+                        <span class="count red">🍎 : <span id="count-a">0</span></span>
+                        <span class="count orange">🍊 : <span id="count-b">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Data Particles Container (for animation) -->
+    <div id="particles-layer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
